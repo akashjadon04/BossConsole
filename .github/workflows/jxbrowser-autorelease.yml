@@ -260,7 +260,7 @@ jobs:
             if [[ -n "$release_id" ]]; then
               gh api \
                 --method DELETE \
-                "repos/risa-labs-inc/BossConsole-Releases/releases/$release_id"
+                "repos/akashjadon04/BossConsole-Releases/releases/$release_id"
             fi
           done <<< "$draft_ids"
 
