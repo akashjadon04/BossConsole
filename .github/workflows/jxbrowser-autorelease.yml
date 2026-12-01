@@ -51,6 +51,8 @@ jobs:
         env:
           RELEASES_TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN }}
           SOURCE_TOKEN: ${{ github.token }}
+          # RELEASES_TOKEN is optional because the release mirror is public.
+          GH_TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN || github.token }}
           TARGET_VERSION: ${{ inputs.target_version }}
         run: bash .github/scripts/check-jxbrowser-release.sh
 
