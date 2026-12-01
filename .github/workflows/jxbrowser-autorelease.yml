@@ -51,6 +51,8 @@ jobs:
         env:
           RELEASES_TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN }}
           SOURCE_TOKEN: ${{ github.token }}
+          # RELEASES_TOKEN is optional because the release mirror is public.
+          GH_TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN || github.token }}
           TARGET_VERSION: ${{ inputs.target_version }}
         run: bash .github/scripts/check-jxbrowser-release.sh
 
@@ -258,7 +260,7 @@ jobs:
             if [[ -n "$release_id" ]]; then
               gh api \
                 --method DELETE \
-                "repos/akashjadon04/BossConsole-Releases/releases/$release_id"
+                "repos/risa-labs-inc/BossConsole-Releases/releases/$release_id"
             fi
           done <<< "$draft_ids"
 
